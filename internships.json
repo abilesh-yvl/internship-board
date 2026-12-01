@@ -1,0 +1,9 @@
+{
+  "internships": [
+    {"id":"INT-101","title":"Frontend Intern","domain":"Full Stack Development","mode":"Remote","location":"India","skills":["HTML","CSS","JavaScript"],"openings":3,"summary":"Help shape accessible, responsive web experiences while learning from a product-minded engineering team.","company":"Northstar Labs","mark":"N","tone":"violet"},
+    {"id":"INT-102","title":"API Engineering Intern","domain":"Full Stack Development","mode":"Hybrid","location":"Pune","skills":["Node.js","SQL","Testing"],"openings":2,"summary":"Build and test reliable APIs, work with structured data, and learn how modern services fit together.","company":"Layer Works","mark":"L","tone":"lime"},
+    {"id":"INT-103","title":"UI/UX Intern","domain":"UI/UX","mode":"Remote","location":"India","skills":["Figma","Research","Accessibility"],"openings":1,"summary":"Turn user insights into thoughtful flows, wireframes, and inclusive interface details.","company":"Goodform Studio","mark":"G","tone":"coral"},
+    {"id":"INT-104","title":"Data Analyst Intern","domain":"Data Analytics","mode":"On-site","location":"Bengaluru","skills":["Excel","SQL","Data visualisation"],"openings":2,"summary":"Explore datasets, find useful patterns, and communicate insights with clear visual stories.","company":"Metric House","mark":"M","tone":"blue"},
+    {"id":"INT-105","title":"Security Operations Intern","domain":"Cyber Security","mode":"Remote","location":"India","skills":["Linux","Logs","Networking"],"openings":1,"summary":"Learn defensive security workflows by reviewing alerts, investigating logs, and documenting findings.","company":"Signal Shield","mark":"S","tone":"dark"}
+  ]
+}

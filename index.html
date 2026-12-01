@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore fictional early-career internships across technology, design, data and security.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>Launchpad — Find your next opportunity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to internships</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Launchpad home"><span class="brand-mark" aria-hidden="true">↗</span>launchpad<span class="brand-dot">.</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#opportunities">Explore roles</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+      </nav>
+      <a class="header-cta" href="#opportunities">Find an internship <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT CHAPTER STARTS HERE</p>
+        <h1 id="hero-title">Make your<br> <span>first move.</span></h1>
+        <p class="hero-description">Real-world skills. Fresh perspectives. Your first big opportunity is closer than you think.</p>
+        <a class="hero-link" href="#opportunities">Explore open roles <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="art-card art-card-back"><span class="art-spark">✳</span><span>GROW<br>YOUR WAY</span></div>
+        <div class="art-card art-card-front"><span class="art-label">THE NEXT BIG THING</span><span class="art-arrow">↗</span><div class="art-graphic"><i></i><i></i><i></i><i></i><i></i></div><span class="art-bottom">STARTS WITH YOU.</span></div>
+        <span class="floating-note note-top">Curiosity looks good on you.</span>
+        <span class="floating-note note-bottom">Small steps. Big futures. ✦</span>
+      </div>
+      <div class="hero-stats" aria-label="Board highlights"><div><strong id="total-roles">05</strong><span>Open opportunities</span></div><div><strong>04</strong><span>Career domains</span></div><div><strong>01</strong><span>Next step: yours</span></div></div>
+    </section>
+
+    <section class="opportunities section-wrap" id="opportunities" aria-labelledby="opportunities-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE OPPORTUNITY BOARD</p><h2 id="opportunities-title">Find your <span>fit.</span></h2></div>
+        <p class="section-intro">A good place to start is a place that lets you try.<br>Find the role that feels like your next step.</p>
+      </div>
+
+      <form class="filters" id="filter-form" role="search" aria-label="Filter internship opportunities">
+        <div class="search-field">
+          <label class="sr-only" for="search-input">Search by role, skill, or keyword</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" name="search" type="search" placeholder="Search roles, skills, keywords..." autocomplete="off">
+          <kbd class="shortcut" aria-hidden="true">⌘ K</kbd>
+        </div>
+        <div class="filter-field"><label class="sr-only" for="domain-filter">Filter by domain</label><select id="domain-filter" name="domain"><option value="all">All domains</option><option>Full Stack Development</option><option>UI/UX</option><option>Data Analytics</option><option>Cyber Security</option></select><span aria-hidden="true">⌄</span></div>
+        <div class="filter-field"><label class="sr-only" for="mode-filter">Filter by work mode</label><select id="mode-filter" name="mode"><option value="all">Any work mode</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select><span aria-hidden="true">⌄</span></div>
+        <button class="reset-button" type="reset">Reset <span aria-hidden="true">↺</span></button>
+      </form>
+
+      <div class="results-toolbar"><p id="results-count" aria-live="polite" aria-atomic="true">Showing 5 opportunities</p><span class="sort-note">NEW PLACES TO GROW <span aria-hidden="true">✳</span></span></div>
+      <div id="loading-state" class="state-panel" hidden><span class="spinner" aria-hidden="true"></span><p>Finding opportunities...</p></div>
+      <div id="error-state" class="state-panel" role="alert" hidden><span class="state-icon">!</span><h3>We hit a little roadblock.</h3><p>We couldn't load the opportunities. Give it another try.</p><button class="button button-dark" id="retry-button" type="button">Try again</button></div>
+      <div id="empty-state" class="state-panel" hidden><span class="state-icon">⌕</span><h3>No matches just yet.</h3><p>Try a different keyword or clear your filters to see all opportunities.</p><button class="button button-outline" id="clear-filters" type="button">Clear all filters</button></div>
+      <div class="internship-grid" id="internship-grid" aria-label="Internship opportunities"></div>
+      <div class="board-footer"><span class="footer-star" aria-hidden="true">✳</span><p>Every expert was once a beginner.<br><strong>Your story can start right here.</strong></p><a href="#how-it-works">A little more about us <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="how-section" id="how-it-works"><div class="how-inner"><div><p class="eyebrow">NO SECRET HANDSHAKE REQUIRED</p><h2>Three steps.<br><span>One big start.</span></h2></div><div class="steps"><article><span>01</span><h3>Find your spark</h3><p>Search by skill, explore a domain, and spot a role that makes you curious.</p></article><article><span>02</span><h3>Get the details</h3><p>Check the work mode, location, skills, and openings before you apply.</p></article><article><span>03</span><h3>Take the leap</h3><p>Send a quick application. Your next chapter could start with one click.</p></article></div></div></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span>launchpad<span class="brand-dot">.</span></a><p>Made for the curious. Built for what’s next.</p><span>© 2026 Launchpad · Fictional internship board</span></footer>
+
+  <dialog class="details-dialog" id="details-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Close details">×</button></form>
+    <div id="dialog-content"></div>
+  </dialog>
+  <dialog class="apply-dialog" id="apply-dialog" aria-labelledby="apply-title">
+    <form id="application-form" novalidate>
+      <button class="dialog-close" type="button" id="close-apply" aria-label="Close application form">×</button>
+      <p class="eyebrow">ONE STEP CLOSER</p><h2 id="apply-title">Apply for <span id="apply-role">this role</span></h2>
+      <p class="form-intro">Tell us a little about yourself. All fields are required.</p>
+      <input type="hidden" id="apply-id" name="internshipId">
+      <div class="form-row"><label for="applicant-name">Your name</label><input id="applicant-name" name="name" autocomplete="name" required minlength="2" placeholder="e.g. Alex Morgan"><span class="field-error" id="name-error"></span></div>
+      <div class="form-row"><label for="applicant-email">Email address</label><input id="applicant-email" name="email" type="email" autocomplete="email" required placeholder="alex@example.com"><span class="field-error" id="email-error"></span></div>
+      <div class="form-row"><label for="portfolio-url">Portfolio or LinkedIn <span>(optional)</span></label><input id="portfolio-url" name="portfolio" type="url" inputmode="url" placeholder="https://..." pattern="https://.*"><span class="field-error" id="portfolio-error"></span></div>
+      <p class="demo-note">Demo only: applications are not sent to a server.</p>
+      <button class="button button-dark submit-button" type="submit">Send application <span aria-hidden="true">↗</span></button>
+      <p class="success-message" id="success-message" role="status" hidden>You're on your way! Your demo application is complete. ✨</p>
+    </form>
+  </dialog>
+</body>
+</html>
