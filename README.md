@@ -68,14 +68,6 @@ The application form is a frontend-only interaction. It validates the name, emai
 
 The included PNGs are visual layout previews for the README. Capture fresh browser screenshots after opening the site locally if your reviewer expects literal browser captures.
 
-### Desktop
-![Desktop layout](screenshots/desktop.png)
-
-### Tablet
-![Tablet layout](screenshots/tablet.png)
-
-### Mobile
-![Mobile layout](screenshots/mobile.png)
 
 ## Deployment
 
